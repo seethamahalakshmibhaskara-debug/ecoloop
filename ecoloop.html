@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLoop - AI-Powered Circular E-Waste Management</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="ecoloop.css">
+</head>
+<body class="dark-theme">
+  <!-- App Container -->
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 4H20C20.5523 4 21 4.44772 21 5V8M21 8L18.5 6M21 8L15 14M7 20H4C3.44772 20 3 19.5523 3 19V16M3 16L5.5 18M3 16L9 10M17 20H20C20.5523 20 21 19.5523 21 19V16M21 16L18.5 18M21 16L15 10M7 4H4C3.44772 4 3 4.44772 3 5V8M3 8L5.5 6M3 8L9 14" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">EcoLoop</span>
+        <span class="badge badge-accent">AI MVP</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          </span>
+          Dashboard
+        </a>
+        <a href="#intake" class="nav-item" data-view="intake">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+          </span>
+          Assess Device
+        </a>
+        <a href="#action-center" class="nav-item" data-view="action-center">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </span>
+          Action Center
+        </a>
+        <a href="#impact" class="nav-item" data-view="impact">
+          <span class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+          </span>
+          Eco-Impact Hub
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer User Profile (Simulation) -->
+      <div class="sidebar-user">
+        <div class="user-avatar">JD</div>
+        <div class="user-details">
+          <span class="user-name">Judge Demo</span>
+          <span class="user-level">Eco-Champion (Lvl 4)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-search">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" placeholder="Search devices, recyclers, or tasks...">
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="points-pill">
+            <span class="points-icon">🌱</span>
+            <span id="header-points-val" class="points-val">4,850</span> pts
+          </div>
+          <button class="btn btn-icon theme-toggle" title="Toggle Theme (System Demo)">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-viewport">
+
+        <!-- VIEW: DASHBOARD -->
+        <section id="view-dashboard" class="app-view active">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Welcome Back, Eco Champion</h1>
+              <p class="view-subtitle">Monitor your household e-waste status and active recycling lifecycle.</p>
+            </div>
+            <button class="btn btn-primary btn-assess-trigger">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+              Assess New Device
+            </button>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stats-card">
+              <div class="card-icon gradient-green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+              </div>
+              <div class="card-content">
+                <span class="card-label">Circular Diverted Rate</span>
+                <h3 id="stat-diverted-rate" class="card-val">87%</h3>
+                <span class="card-trend trend-up">↑ 12% vs last month</span>
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="card-icon gradient-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+              <div class="card-content">
+                <span class="card-label">Retrieved Value</span>
+                <h3 id="stat-retrieved-value" class="card-val">$540.00</h3>
+                <span class="card-trend trend-neutral">From resold/traded items</span>
+              </div>
+            </div>
+            <div class="stats-card">
+              <div class="card-icon gradient-purple">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <div class="card-content">
+                <span class="card-label">Carbon Offset</span>
+                <h3 id="stat-carbon-offset" class="card-val">342 kg CO₂e</h3>
+                <span class="card-trend trend-up">Equivalent to 15.6 trees</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Dashboard Body (Grid Layout) -->
+          <div class="dashboard-body">
+            <!-- Left: Active Circular Inventory -->
+            <div class="card glass-panel inventory-section">
+              <div class="card-header">
+                <h2 class="card-title">Circular Device Inventory</h2>
+                <span class="card-desc">All registered home devices and their state of lifecycle resolution.</span>
+              </div>
+              <div class="table-container">
+                <table class="device-table">
+                  <thead>
+                    <tr>
+                      <th>Device Details</th>
+                      <th>Category</th>
+                      <th>Est. Value / Carbon</th>
+                      <th>AI Action</th>
+                      <th>Progress</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-tbody">
+                    <!-- Dynamic Rows Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: Impact Telemetry Preview & Mini-map -->
+            <div class="card-column">
+              <div class="card glass-panel telemetry-card">
+                <div class="card-header">
+                  <h2 class="card-title">Diverted Materials</h2>
+                  <span class="card-desc">Breakdown of toxic metals and raw materials saved from landfills.</span>
+                </div>
+                <div class="telemetry-chart-container">
+                  <!-- Custom SVG Chart representing materials saved -->
+                  <svg width="100%" height="160" viewBox="0 0 300 160">
+                    <!-- Semi-circle gauges -->
+                    <circle cx="150" cy="140" r="100" fill="none" stroke="#1e293b" stroke-width="20" stroke-dasharray="314.16" stroke-dashoffset="0" />
+                    <circle id="gauge-copper" cx="150" cy="140" r="100" fill="none" stroke="#10b981" stroke-width="20" stroke-dasharray="314.16" stroke-dashoffset="78.5" stroke-linecap="round" />
+                    
+                    <circle cx="150" cy="140" r="70" fill="none" stroke="#1e293b" stroke-width="16" stroke-dasharray="219.91" stroke-dashoffset="0" />
+                    <circle id="gauge-lithium" cx="150" cy="140" r="70" fill="none" stroke="#0ea5e9" stroke-width="16" stroke-dasharray="219.91" stroke-dashoffset="65" stroke-linecap="round" />
+                    
+                    <circle cx="150" cy="140" r="44" fill="none" stroke="#1e293b" stroke-width="12" stroke-dasharray="138.23" stroke-dashoffset="0" />
+                    <circle id="gauge-gold" cx="150" cy="140" r="44" fill="none" stroke="#a855f7" stroke-width="12" stroke-dasharray="138.23" stroke-dashoffset="35" stroke-linecap="round" />
+                  </svg>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="bullet" style="background:#10b981"></span> Copper (75%)</span>
+                    <span class="legend-item"><span class="bullet" style="background:#0ea5e9"></span> Lithium (70%)</span>
+                    <span class="legend-item"><span class="bullet" style="background:#a855f7"></span> Gold/Silver (75%)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Recycler Map Card -->
+              <div class="card glass-panel quick-map-card">
+                <div class="card-header">
+                  <h2 class="card-title">Nearest Verification Point</h2>
+                  <span class="card-desc">Drop-off locations within 5 miles.</span>
+                </div>
+                <div class="map-placeholder">
+                  <div class="map-grid"></div>
+                  <div class="map-marker" style="top: 40%; left: 35%;">📍</div>
+                  <div class="map-marker user" style="top: 55%; left: 50%;">🔵</div>
+                  <div class="map-info-bubble">
+                    <strong>GreenTech Recycling</strong>
+                    <span>0.8 miles away • Open now</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- VIEW: INTAKE WIZARD -->
+        <section id="view-intake" class="app-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Intelligent AI Circular Assessment</h1>
+              <p class="view-subtitle">Input your device details. Our classifier evaluates physical condition and circular options.</p>
+            </div>
+          </div>
+
+          <div class="wizard-container card glass-panel">
+            <!-- Progress indicator -->
+            <div class="wizard-progress-bar">
+              <div class="progress-step active" data-step="1">1. Device Category</div>
+              <div class="progress-step" data-step="2">2. Specifications</div>
+              <div class="progress-step" data-step="3">3. Condition</div>
+              <div class="progress-step" data-step="4">4. AI Analysis</div>
+            </div>
+
+            <!-- Form Panels -->
+            <div class="wizard-panels">
+              <!-- STEP 1: CATEGORY SELECTION -->
+              <div class="wizard-panel active" id="step-panel-1">
+                <h3 class="panel-title">What type of electronic device are we assessing?</h3>
+                <div class="category-grid">
+                  <div class="category-option-card" data-category="smartphones">
+                    <div class="option-icon">📱</div>
+                    <h4>Smartphones</h4>
+                    <p>Phones, phablets, small media players</p>
+                  </div>
+                  <div class="category-option-card" data-category="laptops">
+                    <div class="option-icon">💻</div>
+                    <h4>Laptops & MacBooks</h4>
+                    <p>Portable workstation computers</p>
+                  </div>
+                  <div class="category-option-card" data-category="tablets">
+                    <div class="option-icon">📁</div>
+                    <h4>Tablets & iPads</h4>
+                    <p>E-readers, multi-touch tablets</p>
+                  </div>
+                  <div class="category-option-card" data-category="accessories">
+                    <div class="option-icon">🔋</div>
+                    <h4>Accessories & Others</h4>
+                    <p>Chargers, keyboards, smartwatches, speakers</p>
+                  </div>
+                </div>
+                <div class="wizard-footer">
+                  <span></span> <!-- alignment placeholder -->
+                  <button class="btn btn-primary btn-next" disabled>Next Step →</button>
+                </div>
+              </div>
+
+              <!-- STEP 2: SPECIFICATIONS -->
+              <div class="wizard-panel" id="step-panel-2">
+                <h3 class="panel-title">Tell us a bit more about the manufacturer & model</h3>
+                <div class="form-container">
+                  <div class="form-group">
+                    <label for="input-brand">Brand / Manufacturer</label>
+                    <input type="text" id="input-brand" placeholder="e.g. Apple, Samsung, Dell, Lenovo" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label for="input-model">Model Name / Storage Capacity</label>
+                    <input type="text" id="input-model" placeholder="e.g. iPhone 13 Pro 256GB, XPS 15 2021" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label for="input-purchase-year">Approximate Purchase Year</label>
+                    <select id="input-purchase-year" class="form-input">
+                      <option value="2026">2026 (New / Current)</option>
+                      <option value="2025">2025 (1 year old)</option>
+                      <option value="2024">2024 (2 years old)</option>
+                      <option value="2023" selected>2023 (3 years old)</option>
+                      <option value="2021">2021-2022 (4-5 years old)</option>
+                      <option value="2018">2018-2020 (Older)</option>
+                      <option value="2015">Prior to 2018 (Legacy)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="wizard-footer">
+                  <button class="btn btn-secondary btn-prev">← Back</button>
+                  <button class="btn btn-primary btn-next">Next Step →</button>
+                </div>
+              </div>
+
+              <!-- STEP 3: PHYSICAL & FUNCTIONAL CONDITION -->
+              <div class="wizard-panel" id="step-panel-3">
+                <h3 class="panel-title">Evaluate the physical & functional condition</h3>
+                <div class="form-container">
+                  <div class="form-group">
+                    <label>Physical Screen / Exterior Damage</label>
+                    <div class="radio-selector-group">
+                      <label class="radio-card">
+                        <input type="radio" name="physical-cond" value="flawless" checked>
+                        <span class="radio-label">
+                          <strong>Flawless</strong>
+                          <span>No scratches, scuffs, or dents. Looks brand new.</span>
+                        </span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="physical-cond" value="minor">
+                        <span class="radio-label">
+                          <strong>Minor Wear</strong>
+                          <span>Light hairline scratches. No cracks on screen.</span>
+                        </span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="physical-cond" value="damaged">
+                        <span class="radio-label">
+                          <strong>Severely Damaged</strong>
+                          <span>Cracked glass, heavy dents, broken ports, missing buttons.</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Functional Operability</label>
+                    <div class="radio-selector-group">
+                      <label class="radio-card">
+                        <input type="radio" name="functional-cond" value="functional" checked>
+                        <span class="radio-label">
+                          <strong>Fully Functional</strong>
+                          <span>Powers on perfectly, battery holds charge, camera & software operate normally.</span>
+                        </span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="functional-cond" value="partial">
+                        <span class="radio-label">
+                          <strong>Partially Functional</strong>
+                          <span>Turns on, but has issues (e.g., dead battery, broken charging port, speaker fails).</span>
+                        </span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="functional-cond" value="dead">
+                        <span class="radio-label">
+                          <strong>Brick / Dead</strong>
+                          <span>Does not power on. Liquid damaged or motherboard failure.</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="wizard-footer">
+                  <button class="btn btn-secondary btn-prev">← Back</button>
+                  <button class="btn btn-primary btn-submit-intake">Analyze with EcoLoop AI 🤖</button>
+                </div>
+              </div>
+
+              <!-- STEP 4: AI SCANNING INTERACTIVE LOADER -->
+              <div class="wizard-panel" id="step-panel-4">
+                <div class="ai-loader-container">
+                  <div class="radar-scan">
+                    <div class="pulse ring-1"></div>
+                    <div class="pulse ring-2"></div>
+                    <div class="pulse ring-3"></div>
+                    <div class="scanner-icon">🤖</div>
+                  </div>
+                  <h3 class="loader-headline">Initializing Neural Materials Classification...</h3>
+                  <div class="terminal-logs" id="terminal-logs-box">
+                    <p class="log-line">> Connecting to EcoLoop Sustainability Engine...</p>
+                    <!-- Log lines will be appended dynamically via JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- VIEW: ACTION CENTER -->
+        <section id="view-action-center" class="app-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Circular Resolution Action Center</h1>
+              <p class="view-subtitle">Clear steps and instructions to complete the lifecycle loop for your selected device.</p>
+            </div>
+            <div id="action-device-selector-container">
+              <label for="action-device-select" class="select-label">Active Device:</label>
+              <select id="action-device-select" class="form-input dropdown-small">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Empty State (if no devices evaluated yet) -->
+          <div id="action-empty-state" class="card glass-panel empty-state hidden">
+            <h3>No Active Action Plans Found</h3>
+            <p>Go to the "Assess Device" tab to evaluate an electronic device and generate custom data-wiping lists and partner maps.</p>
+            <button class="btn btn-primary btn-assess-trigger">Start Assessment</button>
+          </div>
+
+          <!-- Action Grid Container -->
+          <div id="action-grid" class="action-grid">
+            <!-- Left Panel: Recommendation Card & Checklist -->
+            <div class="card glass-panel action-checklist-card">
+              <div class="badge-row">
+                <span id="action-rec-badge" class="badge badge-large badge-success">RESELL PLAN</span>
+                <span id="action-device-title" class="action-card-subtitle">Apple iPhone 13 Pro</span>
+              </div>
+              
+              <div class="action-metrics-row">
+                <div class="metric-block">
+                  <span class="metric-label">Estimated Payout</span>
+                  <span id="action-metric-val" class="metric-value">$420.00</span>
+                </div>
+                <div class="metric-block border-left">
+                  <span class="metric-label">Carbon Saved</span>
+                  <span id="action-metric-carbon" class="metric-value">85 kg CO₂e</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Checklist Section -->
+              <div class="checklist-section">
+                <h3 class="section-title">Secure Pre-Disposal Checklist</h3>
+                <p class="checklist-desc">Follow these data security and physical prep guidelines before releasing the device.</p>
+                
+                <div class="checklist-progress-bar-container">
+                  <div class="checklist-progress-text">Checklist completed: <span id="chk-progress-num">0%</span></div>
+                  <div class="chk-bar-bg"><div id="chk-bar-fill" class="chk-bar-fill" style="width: 0%"></div></div>
+                </div>
+
+                <div class="checklist-items" id="action-checklist-list">
+                  <!-- Rendered dynamically by JS based on Action type -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Verified Partner Map & Details -->
+            <div class="card glass-panel partner-locator-card">
+              <div class="card-header">
+                <h2 class="card-title">Verified Circular Service Partners</h2>
+                <span class="card-desc">Contact or visit these approved partners to complete this action item.</span>
+              </div>
+
+              <!-- Map Representation -->
+              <div class="map-large">
+                <div class="map-grid"></div>
+                <div class="map-marker user" style="top: 50%; left: 50%;" title="You are here">🔵</div>
+                <!-- Dynamic markers based on partners loaded -->
+                <div id="large-map-markers"></div>
+                <div class="map-legend">🟢 Verified Recycler | 🟡 Buyer Agency | 🟣 Repair Shop</div>
+              </div>
+
+              <!-- Partners List -->
+              <div class="partner-list" id="action-partner-list">
+                <!-- Rendered dynamically by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- VIEW: ECO-IMPACT HUB -->
+        <section id="view-impact" class="app-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Eco-Impact Dashboard & Gamified Rewards</h1>
+              <p class="view-subtitle">Monitor carbon offset indices, track environmental contribution, and redeem e-waste reward vouchers.</p>
+            </div>
+            <div class="header-actions">
+              <div class="points-pill-large">
+                <span class="points-icon">🌱</span>
+                <div>
+                  <span class="pts-title">Available Rewards Balance</span>
+                  <span class="pts-num"><span id="impact-points-val">4,850</span> pts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Impact Metrics Panel -->
+          <div class="impact-comparison-grid">
+            <div class="card glass-panel comparison-card">
+              <div class="comp-icon">🚗</div>
+              <div class="comp-details">
+                <h3>Passenger Car Equivalent</h3>
+                <span id="comp-miles" class="comp-large-number">846 miles</span>
+                <p class="comp-text">avoided in greenhouse gas emissions from typical gasoline vehicles.</p>
+              </div>
+            </div>
+            <div class="card glass-panel comparison-card">
+              <div class="comp-icon">🌲</div>
+              <div class="comp-details">
+                <h3>Tree Seedlings Carbon Offset</h3>
+                <span id="comp-trees" class="comp-large-number">15.6 trees</span>
+                <p class="comp-text">grown for 10 years, actively sequestering carbon from the atmosphere.</p>
+              </div>
+            </div>
+            <div class="card glass-panel comparison-card">
+              <div class="comp-icon">🔌</div>
+              <div class="comp-details">
+                <h3>Home Electricity Equivalent</h3>
+                <span id="comp-homes" class="comp-large-number">41.6 days</span>
+                <p class="comp-text">worth of electricity usage offsets for an average residential home.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid: Dynamic Leaderboard vs Reward Claim -->
+          <div class="impact-columns">
+            <!-- Vouchers / Rewards -->
+            <div class="card glass-panel rewards-section">
+              <div class="card-header">
+                <h2 class="card-title">Redeem Eco-Vouchers</h2>
+                <span class="card-desc">Exchange circular points for sustainable gift cards and partner discount vouchers.</span>
+              </div>
+              <div class="vouchers-grid">
+                <!-- Voucher 1 -->
+                <div class="voucher-card">
+                  <div class="voucher-details">
+                    <span class="voucher-partner">Uber Green</span>
+                    <h4>$10 Eco-Ride Discount</h4>
+                    <span class="voucher-cost">1,000 pts</span>
+                  </div>
+                  <button class="btn btn-secondary btn-claim" data-cost="1000" data-reward="Uber Green $10 Voucher">Claim Reward</button>
+                </div>
+                <!-- Voucher 2 -->
+                <div class="voucher-card">
+                  <div class="voucher-details">
+                    <span class="voucher-partner">Patagonia</span>
+                    <h4>15% Off Worn Wear Store</h4>
+                    <span class="voucher-cost">1,500 pts</span>
+                  </div>
+                  <button class="btn btn-secondary btn-claim" data-cost="1500" data-reward="Patagonia 15% Worn Wear discount">Claim Reward</button>
+                </div>
+                <!-- Voucher 3 -->
+                <div class="voucher-card">
+                  <div class="voucher-details">
+                    <span class="voucher-partner">Apple Store</span>
+                    <h4>$25 Trade-In Bonus</h4>
+                    <span class="voucher-cost">2,000 pts</span>
+                  </div>
+                  <button class="btn btn-secondary btn-claim" data-cost="2000" data-reward="Apple $25 Trade-In bonus card">Claim Reward</button>
+                </div>
+                <!-- Voucher 4 -->
+                <div class="voucher-card">
+                  <div class="voucher-details">
+                    <span class="voucher-partner">Starbucks</span>
+                    <h4>Free Reusable Cup + Brew</h4>
+                    <span class="voucher-cost">800 pts</span>
+                  </div>
+                  <button class="btn btn-secondary btn-claim" data-cost="800" data-reward="Starbucks Free Reusable Cup voucher">Claim Reward</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="card glass-panel leaderboard-section">
+              <div class="card-header">
+                <h2 class="card-title">Community Leaderboard</h2>
+                <span class="card-desc">Top circular waste champions in your area this month.</span>
+              </div>
+              <div class="leaderboard-list">
+                <div class="leader-item">
+                  <span class="rank">🥇 1</span>
+                  <div class="avatar">SL</div>
+                  <div class="leader-name">
+                    <strong>Sarah Jenkins</strong>
+                    <span>45 Devices Diverted</span>
+                  </div>
+                  <span class="pts">12,400 pts</span>
+                </div>
+                <div class="leader-item">
+                  <span class="rank">🥈 2</span>
+                  <div class="avatar">RK</div>
+                  <div class="leader-name">
+                    <strong>Raj Patel</strong>
+                    <span>32 Devices Diverted</span>
+                  </div>
+                  <span class="pts">8,950 pts</span>
+                </div>
+                <div class="leader-item user-highlight">
+                  <span class="rank">🥉 3</span>
+                  <div class="avatar">JD</div>
+                  <div class="leader-name">
+                    <strong>Judge Demo (You)</strong>
+                    <span>18 Devices Diverted</span>
+                  </div>
+                  <span id="leaderboard-user-pts" class="pts">4,850 pts</span>
+                </div>
+                <div class="leader-item">
+                  <span class="rank">4</span>
+                  <div class="avatar">EM</div>
+                  <div class="leader-name">
+                    <strong>Emily Martinez</strong>
+                    <span>14 Devices Diverted</span>
+                  </div>
+                  <span class="pts">3,200 pts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast-notification" class="toast hidden">
+    <span class="toast-icon">✅</span>
+    <span id="toast-text" class="toast-body">Device successfully updated in inventory!</span>
+  </div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+  <!-- JS Scripts -->
+  <script src="ecoloop.js"></script>
+</body>
+</html>
